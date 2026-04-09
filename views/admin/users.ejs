@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body>
+<%- include('../partials/navbar') %>
+<%- include('../partials/flash') %>
+<main>
+<div class="admin-page">
+  <div class="container">
+    <div class="admin-header">
+      <div>
+        <h1>👥 All Users</h1>
+        <p>Registered users on STASMS</p>
+      </div>
+      <span class="mini-stat">Total: <strong><%= users.length %></strong></span>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>User</th><th>Email</th><th>Phone</th><th>Role</th><th>Joined</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(u => { %>
+            <tr>
+              <td>
+                <div class="table-user">
+                  <div class="table-avatar"><%= u.name[0].toUpperCase() %></div>
+                  <strong><%= u.name %></strong>
+                </div>
+              </td>
+              <td><%= u.email %></td>
+              <td><%= u.phone || '—' %></td>
+              <td>
+                <% if (u.isAdmin) { %>
+                  <span class="badge-admin">👑 Admin</span>
+                <% } else { %>
+                  <span class="badge-user">User</span>
+                <% } %>
+              </td>
+              <td><%= new Date(u.createdAt).toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'}) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</main>
+<%- include('../partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>

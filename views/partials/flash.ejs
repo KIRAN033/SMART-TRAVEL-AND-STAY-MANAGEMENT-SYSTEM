@@ -1,0 +1,14 @@
+<div class="flash-container">
+  <% if (success && success.length > 0) { %>
+    <div class="flash flash-success">
+      <i class="fa fa-check-circle"></i> <%= success[0] %>
+      <button class="flash-close" onclick="this.parentElement.remove()">×</button>
+    </div>
+  <% } %>
+  <% if (error && error.length > 0) { %>
+    <div class="flash flash-error">
+      <i class="fa fa-exclamation-circle"></i> <%= error[0] %>
+      <button class="flash-close" onclick="this.parentElement.remove()">×</button>
+    </div>
+  <% } %>
+</div>

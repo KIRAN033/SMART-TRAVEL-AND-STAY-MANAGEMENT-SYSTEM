@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body>
+<%- include('../partials/navbar') %>
+<%- include('../partials/flash') %>
+<main>
+<div class="profile-page">
+  <div class="container">
+    <div class="profile-grid">
+      <div class="profile-sidebar">
+        <div class="profile-card">
+          <div class="profile-avatar"><%= user.name[0].toUpperCase() %></div>
+          <h2 class="profile-name"><%= user.name %></h2>
+          <p class="profile-email"><%= user.email %></p>
+          <% if (user.phone) { %><p class="profile-phone"><i class="fa fa-phone"></i> <%= user.phone %></p><% } %>
+          <% if (user.isAdmin) { %><span class="badge-admin">👑 Admin</span><% } %>
+          <div class="profile-stats">
+            <div class="stat"><div class="stat-num"><%= bookings.length %></div><div class="stat-label">Total Bookings</div></div>
+            <div class="stat"><div class="stat-num"><%= bookings.filter(b => b.status === 'Confirmed').length %></div><div class="stat-label">Active</div></div>
+          </div>
+        </div>
+        <div class="profile-nav">
+          <a href="/bookings/history" class="profile-nav-link active"><i class="fa fa-calendar-check"></i> My Bookings</a>
+          <a href="/listings" class="profile-nav-link"><i class="fa fa-search"></i> Explore Stays</a>
+          <% if (user.isAdmin) { %>
+            <a href="/admin/listings" class="profile-nav-link"><i class="fa fa-shield"></i> Admin Panel</a>
+          <% } %>
+          <form action="/user/logout" method="POST">
+            <button type="submit" class="profile-nav-link logout-link"><i class="fa fa-sign-out-alt"></i> Logout</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="profile-main">
+        <h2 class="section-title">Recent Bookings</h2>
+        <% if (bookings.length === 0) { %>
+          <div class="empty-state">
+            <div class="empty-icon">🏖️</div>
+            <h3>No bookings yet</h3>
+            <p>Start exploring and book your first stay!</p>
+            <a href="/listings" class="btn btn-primary">Explore Stays</a>
+          </div>
+        <% } else { %>
+          <div class="booking-list">
+            <% bookings.slice(0,6).forEach(booking => { %>
+              <% if (booking.listing) { %>
+                <div class="booking-item">
+                  <img src="<%= booking.listing.image %>" alt="<%= booking.listing.title %>" class="booking-item-img" />
+                  <div class="booking-item-details">
+                    <h4><%= booking.listing.title %></h4>
+                    <p class="booking-item-loc"><i class="fa fa-map-marker-alt"></i> <%= booking.listing.city %>, <%= booking.listing.state %></p>
+                    <p class="booking-dates"><i class="fa fa-calendar"></i>
+                      <%= new Date(booking.checkIn).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) %>
+                      → <%= new Date(booking.checkOut).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) %>
+                    </p>
+                    <p class="booking-guests"><i class="fa fa-users"></i> <%= booking.guests %> Guest<%= booking.guests > 1 ? 's' : '' %></p>
+                  </div>
+                  <div class="booking-item-right">
+                    <span class="status-badge status-<%= booking.status.toLowerCase() %>"><%= booking.status %></span>
+                    <p class="booking-total">₹<%= booking.totalPrice.toLocaleString('en-IN') %></p>
+                    <% if (booking.status === 'Confirmed') { %>
+                      <form action="/bookings/<%= booking._id %>/cancel" method="POST">
+                        <button class="btn btn-sm btn-danger" onclick="return confirm('Cancel this booking?')">Cancel</button>
+                      </form>
+                    <% } %>
+                  </div>
+                </div>
+              <% } %>
+            <% }) %>
+          </div>
+          <% if (bookings.length > 6) { %>
+            <div class="text-center mt-2"><a href="/bookings/history" class="btn btn-outline">View All Bookings</a></div>
+          <% } %>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<%- include('../partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>

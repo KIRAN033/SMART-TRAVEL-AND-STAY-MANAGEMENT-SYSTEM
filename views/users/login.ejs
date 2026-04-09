@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body>
+<%- include('../partials/navbar') %>
+<%- include('../partials/flash') %>
+<main>
+  <div class="auth-page">
+    <div class="auth-split">
+      <div class="auth-left">
+        <div class="auth-left-content">
+          <h2>Welcome Back to<br/><span class="brand-gradient">STASMS</span></h2>
+          <p>India's smartest travel & stay management platform</p>
+          <div class="auth-features">
+            <div class="auth-feature"><span>🏨</span> 500+ Verified Properties</div>
+            <div class="auth-feature"><span>🌍</span> 28+ States Covered</div>
+            <div class="auth-feature"><span>⭐</span> Genuine Guest Reviews</div>
+            <div class="auth-feature"><span>🔒</span> Secure Bookings</div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-form-wrap">
+          <h2 class="auth-title">Login to your account</h2>
+          <p class="auth-subtitle">Continue your journey across India</p>
+          <form action="/user/login" method="POST" class="styled-form">
+            <div class="form-group">
+              <label>Email Address</label>
+              <div class="input-icon-wrap">
+                <i class="fa fa-envelope input-icon"></i>
+                <input type="email" name="email" class="form-input input-with-icon" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <div class="input-icon-wrap">
+                <i class="fa fa-lock input-icon"></i>
+                <input type="password" name="password" class="form-input input-with-icon" placeholder="Enter your password" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              <i class="fa fa-sign-in-alt"></i> Login
+            </button>
+          </form>
+          <div class="auth-divider"><span>or</span></div>
+          <div class="auth-demo-box">
+            <p><strong>🧪 Demo Accounts:</strong></p>
+            <div class="demo-accounts">
+              <div class="demo-account">
+                <span class="demo-badge admin">Admin</span>
+                <code>admin@stasms.in / admin123</code>
+              </div>
+              <div class="demo-account">
+                <span class="demo-badge user">User</span>
+                <code>user@stasms.in / user123</code>
+              </div>
+            </div>
+          </div>
+          <p class="auth-switch">New to STASMS? <a href="/user/register">Create an account</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>

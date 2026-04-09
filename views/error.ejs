@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('./partials/head') %></head>
+<body>
+<%- include('./partials/navbar') %>
+<%- include('./partials/flash') %>
+<main>
+  <div class="error-page">
+    <div class="error-content">
+      <div class="error-code"><%= status || 500 %></div>
+      <h2><%= message || 'Something went wrong' %></h2>
+      <p>Don't worry, let's get you back on track.</p>
+      <a href="/listings" class="btn btn-primary"><i class="fa fa-home"></i> Back to Home</a>
+    </div>
+  </div>
+</main>
+<%- include('./partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>

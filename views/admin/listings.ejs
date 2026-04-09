@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body>
+<%- include('../partials/navbar') %>
+<%- include('../partials/flash') %>
+<main>
+<div class="admin-page">
+  <div class="container">
+    <div class="admin-header">
+      <div>
+        <h1>🏨 Manage Stays</h1>
+        <p>All properties listed on STASMS</p>
+      </div>
+      <a href="/listings/new" class="btn btn-primary"><i class="fa fa-plus"></i> Add New Stay</a>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Property</th><th>Location</th><th>Category</th>
+            <th>Price/Night</th><th>Rating</th><th>Status</th><th>Host</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% listings.forEach(l => { %>
+            <tr>
+              <td>
+                <div class="table-property">
+                  <img src="<%= l.image %>" alt="<%= l.title %>" class="table-img" />
+                  <span class="table-title"><%= l.title %></span>
+                </div>
+              </td>
+              <td><%= l.city %>, <%= l.state %></td>
+              <td><span class="cat-tag"><%= l.category %></span></td>
+              <td>₹<%= l.price.toLocaleString('en-IN') %></td>
+              <td>
+                <div class="table-rating">
+                  <i class="fa fa-star star-filled"></i>
+                  <%= l.rating > 0 ? l.rating.toFixed(1) : 'New' %>
+                </div>
+              </td>
+              <td>
+                <span class="status-dot <%= l.isAvailable ? 'status-available' : 'status-booked' %>">
+                  <%= l.isAvailable ? '● Available' : '● Booked' %>
+                </span>
+              </td>
+              <td><%= l.owner ? l.owner.name : 'N/A' %></td>
+              <td>
+                <div class="table-actions">
+                  <a href="/listings/<%= l._id %>" class="btn-icon" title="View"><i class="fa fa-eye"></i></a>
+                  <a href="/listings/<%= l._id %>/edit" class="btn-icon btn-icon-edit" title="Edit"><i class="fa fa-edit"></i></a>
+                  <form action="/listings/<%= l._id %>?_method=DELETE" method="POST" style="display:inline">
+                    <button class="btn-icon btn-icon-delete" title="Delete"
+                      onclick="return confirm('Delete <%= l.title %>?')">
+                      <i class="fa fa-trash"></i>
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</main>
+<%- include('../partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>

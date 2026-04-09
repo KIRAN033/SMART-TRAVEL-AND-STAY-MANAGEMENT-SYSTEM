@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body>
+<%- include('../partials/navbar') %>
+<%- include('../partials/flash') %>
+<main>
+<div class="show-page">
+  <div class="container">
+    <a href="/listings" class="back-link"><i class="fa fa-arrow-left"></i> Back to Stays</a>
+  </div>
+
+  <div class="show-hero">
+    <img src="<%= listing.image %>" alt="<%= listing.title %>" class="show-hero-img" />
+    <div class="show-hero-overlay">
+      <span class="card-badge card-badge-lg"><%= listing.category %></span>
+    </div>
+  </div>
+
+  <div class="container show-container">
+    <div class="show-grid">
+
+      <!-- LEFT: Details -->
+      <div class="show-details">
+        <div class="show-header">
+          <div>
+            <p class="show-location"><i class="fa fa-map-marker-alt"></i> <%= listing.city %>, <%= listing.state %></p>
+            <h1 class="show-title"><%= listing.title %></h1>
+          </div>
+          <div class="show-rating-block">
+            <div class="big-rating"><%= listing.rating > 0 ? listing.rating.toFixed(1) : '—' %></div>
+            <div class="star-row">
+              <% for(let i=1; i<=5; i++) { %>
+                <i class="fa fa-star <%= i <= listing.rating ? 'star-filled' : 'star-empty' %>"></i>
+              <% } %>
+            </div>
+            <div class="rating-label"><%= listing.totalRatings %> reviews</div>
+          </div>
+        </div>
+
+        <div class="show-info-pills">
+          <span class="info-pill"><i class="fa fa-users"></i> Up to <%= listing.maxGuests %> guests</span>
+          <span class="info-pill <%= listing.isAvailable ? 'pill-green' : 'pill-red' %>">
+            <i class="fa fa-circle"></i> <%= listing.isAvailable ? 'Available' : 'Booked Out' %>
+          </span>
+        </div>
+
+        <div class="show-description">
+          <h3>About this stay</h3>
+          <p><%= listing.description %></p>
+        </div>
+
+        <% if (listing.amenities && listing.amenities.length > 0) { %>
+        <div class="show-amenities">
+          <h3>Amenities</h3>
+          <div class="amenities-grid">
+            <% listing.amenities.forEach(a => { %>
+              <div class="amenity-item"><i class="fa fa-check-circle"></i> <%= a %></div>
+            <% }) %>
+          </div>
+        </div>
+        <% } %>
+
+        <!-- Reviews -->
+        <div class="reviews-section">
+          <h3>Guest Reviews</h3>
+          <% if (listing.reviews && listing.reviews.length > 0) { %>
+            <div class="reviews-list">
+              <% listing.reviews.forEach(review => { %>
+                <div class="review-card">
+                  <div class="review-header">
+                    <div class="reviewer-avatar"><%= review.user ? review.user.name[0].toUpperCase() : 'G' %></div>
+                    <div class="reviewer-info">
+                      <strong><%= review.user ? review.user.name : 'Guest' %></strong>
+                      <div class="review-stars">
+                        <% for(let i=1; i<=5; i++) { %>
+                          <i class="fa fa-star <%= i <= review.rating ? 'star-filled' : 'star-empty' %> star-sm"></i>
+                        <% } %>
+                      </div>
+                    </div>
+                    <% if (currUser && (currUser.isAdmin || (review.user && review.user._id.toString() === currUser._id.toString()))) { %>
+                      <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST" style="margin-left:auto">
+                        <button class="btn-icon-delete" title="Delete"><i class="fa fa-trash"></i></button>
+                      </form>
+                    <% } %>
+                  </div>
+                  <p class="review-text"><%= review.comment %></p>
+                </div>
+              <% }) %>
+            </div>
+          <% } else { %>
+            <div class="no-reviews"><span>🌟</span><p>No reviews yet. Be the first to review!</p></div>
+          <% } %>
+
+          <% if (currUser) { %>
+            <div class="add-review-form">
+              <h4>Write a Review</h4>
+              <form action="/listings/<%= listing._id %>/reviews" method="POST">
+                <div class="star-rating-input">
+                  <% for(let i=5; i>=1; i--) { %>
+                    <input type="radio" id="star<%= i %>" name="rating" value="<%= i %>" required />
+                    <label for="star<%= i %>"><i class="fa fa-star"></i></label>
+                  <% } %>
+                </div>
+                <textarea name="comment" placeholder="Share your experience..." required class="form-input" rows="3"></textarea>
+                <button type="submit" class="btn btn-primary" style="margin-top:0.75rem">Post Review</button>
+              </form>
+            </div>
+          <% } else { %>
+            <p class="login-prompt"><a href="/user/login">Login</a> to write a review.</p>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- RIGHT: Booking Card -->
+      <div class="show-sidebar">
+        <div class="booking-card sticky-card">
+          <div class="booking-card-header">
+            <div class="booking-price">
+              <span class="price-big">₹<%= listing.price.toLocaleString('en-IN') %></span>
+              <span class="price-label">per night</span>
+            </div>
+          </div>
+
+          <% if (listing.isAvailable) { %>
+            <% if (currUser) { %>
+              <form action="/bookings" method="POST" class="booking-form" id="bookingForm">
+                <input type="hidden" name="listingId" value="<%= listing._id %>" />
+                <div class="date-grid">
+                  <div class="form-group">
+                    <label>Check In</label>
+                    <input type="date" name="checkIn" id="checkIn" required class="form-input" min="<%= new Date().toISOString().split('T')[0] %>" />
+                  </div>
+                  <div class="form-group">
+                    <label>Check Out</label>
+                    <input type="date" name="checkOut" id="checkOut" required class="form-input" min="<%= new Date().toISOString().split('T')[0] %>" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Guests</label>
+                  <select name="guests" class="form-input">
+                    <% for(let g=1; g<=listing.maxGuests; g++) { %>
+                      <option value="<%= g %>"><%= g %> Guest<%= g>1?'s':'' %></option>
+                    <% } %>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Special Requests <span class="optional">(optional)</span></label>
+                  <textarea name="specialRequests" class="form-input" rows="2" placeholder="Early check-in, extra pillows..."></textarea>
+                </div>
+                <div class="price-calc" id="priceCalc" style="display:none;">
+                  <div class="price-row">
+                    <span>₹<%= listing.price.toLocaleString('en-IN') %> × <span id="nightsCount">0</span> nights</span>
+                    <span id="totalPrice">₹0</span>
+                  </div>
+                  <div class="price-divider"></div>
+                  <div class="price-row price-total">
+                    <strong>Total</strong>
+                    <strong id="totalPriceFinal">₹0</strong>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block"><i class="fa fa-lock"></i> Confirm Booking</button>
+                <p class="booking-note">You won't be charged yet</p>
+              </form>
+            <% } else { %>
+              <div class="booking-login-prompt">
+                <p>Please login to book this stay</p>
+                <a href="/user/login" class="btn btn-primary btn-block">Login to Book</a>
+              </div>
+            <% } %>
+          <% } else { %>
+            <div class="unavailable-notice">
+              <i class="fa fa-calendar-times"></i>
+              <p>This stay is currently unavailable</p>
+            </div>
+          <% } %>
+
+          <div class="owner-info">
+            <i class="fa fa-shield-alt"></i>
+            <span>Hosted by <strong><%= listing.owner ? listing.owner.name : 'STASMS Host' %></strong></span>
+          </div>
+        </div>
+
+        <% if (currUser && currUser.isAdmin) { %>
+          <div class="admin-actions" style="margin-top:1rem;display:flex;flex-direction:column;gap:0.5rem;">
+            <a href="/listings/<%= listing._id %>/edit" class="btn btn-outline btn-block"><i class="fa fa-edit"></i> Edit Stay</a>
+            <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+              <button type="submit" class="btn btn-danger btn-block" onclick="return confirm('Delete this listing?')"><i class="fa fa-trash"></i> Delete Stay</button>
+            </form>
+          </div>
+        <% } %>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const pricePerNight = <%= listing.price %>;
+  const checkIn = document.getElementById('checkIn');
+  const checkOut = document.getElementById('checkOut');
+  const priceCalc = document.getElementById('priceCalc');
+  const nightsCount = document.getElementById('nightsCount');
+  const totalPriceEl = document.getElementById('totalPrice');
+  const totalPriceFinal = document.getElementById('totalPriceFinal');
+
+  function calcPrice() {
+    if (!checkIn || !checkOut || !checkIn.value || !checkOut.value) return;
+    const d1 = new Date(checkIn.value), d2 = new Date(checkOut.value);
+    const nights = Math.ceil((d2 - d1) / (1000*60*60*24));
+    if (nights <= 0) { priceCalc.style.display='none'; return; }
+    const total = pricePerNight * nights;
+    const fmt = n => '₹' + n.toLocaleString('en-IN');
+    nightsCount.textContent = nights;
+    totalPriceEl.textContent = fmt(total);
+    totalPriceFinal.textContent = fmt(total);
+    priceCalc.style.display = 'block';
+  }
+  if (checkIn && checkOut) {
+    checkIn.addEventListener('change', () => { if(checkIn.value) checkOut.min = checkIn.value; calcPrice(); });
+    checkOut.addEventListener('change', calcPrice);
+  }
+</script>
+</main>
+<%- include('../partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body>
+<%- include('../partials/navbar') %>
+<%- include('../partials/flash') %>
+<main>
+<div class="admin-page">
+  <div class="container">
+    <div class="admin-header">
+      <div>
+        <h1>📅 All Bookings</h1>
+        <p>Platform-wide booking management</p>
+      </div>
+      <div class="admin-stats-mini">
+        <span class="mini-stat">Total: <strong><%= bookings.length %></strong></span>
+        <span class="mini-stat confirmed">Confirmed: <strong><%= bookings.filter(b=>b.status==='Confirmed').length %></strong></span>
+        <span class="mini-stat cancelled">Cancelled: <strong><%= bookings.filter(b=>b.status==='Cancelled').length %></strong></span>
+      </div>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Booking ID</th><th>Guest</th><th>Property</th>
+            <th>Check In</th><th>Check Out</th><th>Guests</th><th>Total</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% bookings.forEach(b => { %>
+            <tr>
+              <td><code>#<%= b._id.toString().slice(-8).toUpperCase() %></code></td>
+              <td>
+                <div class="table-user">
+                  <div class="table-avatar"><%= b.user ? b.user.name[0].toUpperCase() : 'G' %></div>
+                  <div>
+                    <div><%= b.user ? b.user.name : 'N/A' %></div>
+                    <small><%= b.user ? b.user.email : '' %></small>
+                  </div>
+                </div>
+              </td>
+              <td><%= b.listing ? b.listing.title : 'Deleted' %></td>
+              <td><%= new Date(b.checkIn).toLocaleDateString('en-IN') %></td>
+              <td><%= new Date(b.checkOut).toLocaleDateString('en-IN') %></td>
+              <td><%= b.guests %></td>
+              <td><strong>₹<%= b.totalPrice.toLocaleString('en-IN') %></strong></td>
+              <td><span class="status-badge status-<%= b.status.toLowerCase() %>"><%= b.status %></span></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</main>
+<%- include('../partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>

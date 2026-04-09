@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body>
+<%- include('../partials/navbar') %>
+<%- include('../partials/flash') %>
+<main>
+  <div class="auth-page">
+    <div class="auth-split">
+      <div class="auth-left">
+        <div class="auth-left-content">
+          <h2>Join<br/><span class="brand-gradient">STASMS</span></h2>
+          <p>Start your journey — register free and explore India's finest stays</p>
+          <div class="auth-features">
+            <div class="auth-feature"><span>✅</span> Free to Register</div>
+            <div class="auth-feature"><span>📱</span> Mobile Friendly</div>
+            <div class="auth-feature"><span>💳</span> Secure Bookings</div>
+            <div class="auth-feature"><span>🎯</span> Personalised Picks</div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-form-wrap">
+          <h2 class="auth-title">Create your account</h2>
+          <p class="auth-subtitle">It's free and takes less than a minute</p>
+          <form action="/user/register" method="POST" class="styled-form">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <div class="input-icon-wrap">
+                <i class="fa fa-user input-icon"></i>
+                <input type="text" name="name" class="form-input input-with-icon" placeholder="e.g. Arjun Sharma" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <div class="input-icon-wrap">
+                <i class="fa fa-envelope input-icon"></i>
+                <input type="email" name="email" class="form-input input-with-icon" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <div class="input-icon-wrap">
+                <i class="fa fa-phone input-icon"></i>
+                <input type="tel" name="phone" class="form-input input-with-icon" placeholder="+91 98765 43210" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Password *</label>
+              <div class="input-icon-wrap">
+                <i class="fa fa-lock input-icon"></i>
+                <input type="password" name="password" class="form-input input-with-icon" placeholder="Min 6 characters" required minlength="6" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              <i class="fa fa-user-plus"></i> Create Account
+            </button>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="/user/login">Login here</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>

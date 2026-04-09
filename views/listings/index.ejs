@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body>
+<%- include('../partials/navbar') %>
+<%- include('../partials/flash') %>
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Discover Incredible India</h1>
+    <p class="hero-subtitle">Hotels, Resorts &amp; Homestays — Curated for Every Traveller</p>
+    <form action="/listings" method="GET" class="search-form">
+      <div class="search-bar">
+        <div class="search-field">
+          <i class="fa fa-map-marker-alt"></i>
+          <input type="text" name="location" placeholder="Search city or state..." value="<%= query.location || '' %>" class="search-input" />
+        </div>
+        <button type="submit" class="btn-search"><i class="fa fa-search"></i> Search</button>
+      </div>
+    </form>
+    <div class="hero-tags">
+      <a href="/listings?location=Goa" class="tag">🌴 Goa</a>
+      <a href="/listings?location=Jaipur" class="tag">🏰 Jaipur</a>
+      <a href="/listings?location=Kerala" class="tag">🌿 Kerala</a>
+      <a href="/listings?location=Manali" class="tag">🏔️ Manali</a>
+      <a href="/listings?location=Varanasi" class="tag">🕌 Varanasi</a>
+      <a href="/listings?location=Mumbai" class="tag">🌆 Mumbai</a>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS + LISTINGS -->
+<section class="listings-section">
+  <div class="container">
+    <form action="/listings" method="GET" class="filter-form">
+      <% if (query.location) { %><input type="hidden" name="location" value="<%= query.location %>" /><% } %>
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label>Category</label>
+          <select name="category" class="filter-select">
+            <option value="">All Types</option>
+            <% ['Hotel','Resort','Villa','Homestay','Hostel','Heritage'].forEach(cat => { %>
+              <option value="<%= cat %>" <%= query.category === cat ? 'selected' : '' %>><%= cat %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Min Price (₹)</label>
+          <input type="number" name="minPrice" placeholder="0" value="<%= query.minPrice || '' %>" class="filter-input" />
+        </div>
+        <div class="filter-group">
+          <label>Max Price (₹)</label>
+          <input type="number" name="maxPrice" placeholder="50000" value="<%= query.maxPrice || '' %>" class="filter-input" />
+        </div>
+        <div class="filter-group">
+          <label>Min Rating</label>
+          <select name="minRating" class="filter-select">
+            <option value="">Any</option>
+            <option value="3" <%= query.minRating === '3' ? 'selected' : '' %>>3+ ⭐</option>
+            <option value="4" <%= query.minRating === '4' ? 'selected' : '' %>>4+ ⭐</option>
+            <option value="4.5" <%= query.minRating === '4.5' ? 'selected' : '' %>>4.5+ ⭐</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Sort By</label>
+          <select name="sort" class="filter-select">
+            <option value="">Latest</option>
+            <option value="price_asc" <%= query.sort === 'price_asc' ? 'selected' : '' %>>Price: Low → High</option>
+            <option value="price_desc" <%= query.sort === 'price_desc' ? 'selected' : '' %>>Price: High → Low</option>
+            <option value="rating" <%= query.sort === 'rating' ? 'selected' : '' %>>Top Rated</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+          <a href="/listings" class="btn btn-outline btn-sm">Clear</a>
+        </div>
+      </div>
+    </form>
+
+    <div class="results-header">
+      <h2 class="results-title">
+        <% if (query.location) { %>Stays in "<%= query.location %>"<% } else { %>All Stays<% } %>
+        <span class="results-count"><%= listings.length %> found</span>
+      </h2>
+    </div>
+
+    <% if (listings.length === 0) { %>
+      <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <h3>No stays found</h3>
+        <p>Try adjusting your filters or search in a different location.</p>
+        <a href="/listings" class="btn btn-primary">View All Stays</a>
+      </div>
+    <% } else { %>
+      <div class="listing-grid">
+        <% listings.forEach(listing => { %>
+          <div class="listing-card" onclick="window.location='/listings/<%= listing._id %>'">
+            <div class="card-image-wrap">
+              <img src="<%= listing.image %>" alt="<%= listing.title %>" class="card-img" loading="lazy" />
+              <span class="card-badge"><%= listing.category %></span>
+              <% if (!listing.isAvailable) { %>
+                <span class="card-badge badge-unavailable">Unavailable</span>
+              <% } %>
+              <div class="card-overlay">
+                <a href="/listings/<%= listing._id %>" class="btn btn-white btn-sm" onclick="event.stopPropagation()">View Details</a>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-location"><i class="fa fa-map-marker-alt"></i> <%= listing.city %>, <%= listing.state %></div>
+              <h3 class="card-title"><%= listing.title %></h3>
+              <div class="card-meta">
+                <div class="card-rating">
+                  <% for(let i=1; i<=5; i++) { %>
+                    <i class="fa fa-star <%= i <= listing.rating ? 'star-filled' : 'star-empty' %>"></i>
+                  <% } %>
+                  <span class="rating-value"><%= listing.rating > 0 ? listing.rating.toFixed(1) : 'New' %></span>
+                  <span class="rating-count">(<%= listing.totalRatings %>)</span>
+                </div>
+                <div class="card-price">
+                  <span class="price-amount">₹<%= listing.price.toLocaleString('en-IN') %></span>
+                  <span class="price-per">/night</span>
+                </div>
+              </div>
+              <div class="card-amenities">
+                <% listing.amenities.slice(0,3).forEach(a => { %>
+                  <span class="amenity-pill"><%= a %></span>
+                <% }) %>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+</main>
+<%- include('../partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>

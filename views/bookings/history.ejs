@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body>
+<%- include('../partials/navbar') %>
+<%- include('../partials/flash') %>
+<main>
+<div class="container" style="padding-top:2rem;padding-bottom:4rem;">
+  <div class="page-header">
+    <h1>📅 My Bookings</h1>
+    <p>All your travel plans in one place</p>
+  </div>
+
+  <div class="booking-stats">
+    <div class="bstat-card bstat-confirmed">
+      <div class="bstat-num"><%= bookings.filter(b => b.status === 'Confirmed').length %></div>
+      <div class="bstat-label">Confirmed</div>
+    </div>
+    <div class="bstat-card bstat-cancelled">
+      <div class="bstat-num"><%= bookings.filter(b => b.status === 'Cancelled').length %></div>
+      <div class="bstat-label">Cancelled</div>
+    </div>
+    <div class="bstat-card bstat-completed">
+      <div class="bstat-num"><%= bookings.filter(b => b.status === 'Completed').length %></div>
+      <div class="bstat-label">Completed</div>
+    </div>
+    <div class="bstat-card bstat-total">
+      <div class="bstat-num">₹<%= bookings.reduce((s,b) => s + (b.status !== 'Cancelled' ? b.totalPrice : 0), 0).toLocaleString('en-IN') %></div>
+      <div class="bstat-label">Total Spent</div>
+    </div>
+  </div>
+
+  <% if (bookings.length === 0) { %>
+    <div class="empty-state">
+      <div class="empty-icon">✈️</div>
+      <h3>No bookings yet!</h3>
+      <p>Your travel history will appear here once you make a booking.</p>
+      <a href="/listings" class="btn btn-primary">Start Exploring</a>
+    </div>
+  <% } else { %>
+    <div class="booking-full-list">
+      <% bookings.forEach(booking => { %>
+        <% if (booking.listing) { %>
+          <%
+            const nights = Math.ceil((new Date(booking.checkOut) - new Date(booking.checkIn)) / (1000*60*60*24));
+          %>
+          <div class="booking-full-card">
+            <div class="bcard-image-wrap">
+              <img src="<%= booking.listing.image %>" alt="<%= booking.listing.title %>" class="bcard-img" />
+              <span class="status-badge status-<%= booking.status.toLowerCase() %>"><%= booking.status %></span>
+            </div>
+            <div class="bcard-content">
+              <h3 class="bcard-title"><%= booking.listing.title %></h3>
+              <p class="bcard-location"><i class="fa fa-map-marker-alt"></i> <%= booking.listing.city %>, <%= booking.listing.state %></p>
+              <div class="bcard-dates">
+                <div class="date-block">
+                  <div class="date-label">Check In</div>
+                  <div class="date-value"><%= new Date(booking.checkIn).toLocaleDateString('en-IN', {weekday:'short',day:'2-digit',month:'short',year:'numeric'}) %></div>
+                </div>
+                <div class="date-arrow"><i class="fa fa-long-arrow-alt-right"></i></div>
+                <div class="date-block">
+                  <div class="date-label">Check Out</div>
+                  <div class="date-value"><%= new Date(booking.checkOut).toLocaleDateString('en-IN', {weekday:'short',day:'2-digit',month:'short',year:'numeric'}) %></div>
+                </div>
+              </div>
+              <div class="bcard-meta">
+                <span><i class="fa fa-users"></i> <%= booking.guests %> Guest<%= booking.guests > 1 ? 's' : '' %></span>
+                <span><i class="fa fa-moon"></i> <%= nights %> Night<%= nights > 1 ? 's' : '' %></span>
+                <span><i class="fa fa-tag"></i> ₹<%= booking.listing.price.toLocaleString('en-IN') %>/night</span>
+              </div>
+              <% if (booking.specialRequests) { %>
+                <p class="bcard-requests"><i class="fa fa-comment"></i> <%= booking.specialRequests %></p>
+              <% } %>
+            </div>
+            <div class="bcard-right">
+              <div class="bcard-price">
+                <div class="bcard-total">₹<%= booking.totalPrice.toLocaleString('en-IN') %></div>
+                <div class="bcard-total-label">Total Amount</div>
+              </div>
+              <div class="bcard-actions">
+                <a href="/listings/<%= booking.listing._id %>" class="btn btn-outline btn-sm"><i class="fa fa-eye"></i> View Property</a>
+                <% if (booking.status === 'Confirmed') { %>
+                  <form action="/bookings/<%= booking._id %>/cancel" method="POST">
+                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Cancel this booking?')"><i class="fa fa-times"></i> Cancel</button>
+                  </form>
+                <% } %>
+              </div>
+              <div class="booking-id">ID: #<%= booking._id.toString().slice(-8).toUpperCase() %></div>
+            </div>
+          </div>
+        <% } %>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+</main>
+<%- include('../partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>

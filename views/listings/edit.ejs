@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body>
+<%- include('../partials/navbar') %>
+<%- include('../partials/flash') %>
+<main>
+<div class="form-page">
+  <div class="container form-container">
+    <div class="form-header">
+      <h1>✏️ Edit Stay</h1>
+      <p>Update your property listing details</p>
+    </div>
+    <form action="/listings/<%= listing._id %>?_method=PUT" method="POST" class="styled-form">
+      <div class="form-section">
+        <h3 class="form-section-title">Basic Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Property Title *</label>
+            <input type="text" name="title" class="form-input" value="<%= listing.title %>" required />
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select name="category" class="form-input" required>
+              <% ['Hotel','Resort','Villa','Homestay','Hostel','Heritage'].forEach(cat => { %>
+                <option value="<%= cat %>" <%= listing.category === cat ? 'selected' : '' %>><%= cat %></option>
+              <% }) %>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea name="description" class="form-input" rows="4" required><%= listing.description %></textarea>
+        </div>
+      </div>
+      <div class="form-section">
+        <h3 class="form-section-title">Location</h3>
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label>Address / Area *</label>
+            <input type="text" name="location" class="form-input" value="<%= listing.location %>" required />
+          </div>
+          <div class="form-group">
+            <label>City *</label>
+            <input type="text" name="city" class="form-input" value="<%= listing.city %>" required />
+          </div>
+          <div class="form-group">
+            <label>State *</label>
+            <input type="text" name="state" class="form-input" value="<%= listing.state %>" required />
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <h3 class="form-section-title">Pricing &amp; Capacity</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price per Night (₹) *</label>
+            <div class="input-prefix">
+              <span class="prefix">₹</span>
+              <input type="number" name="price" class="form-input prefix-input" value="<%= listing.price %>" min="100" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Max Guests *</label>
+            <input type="number" name="maxGuests" class="form-input" value="<%= listing.maxGuests %>" min="1" max="20" required />
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <h3 class="form-section-title">Media &amp; Amenities</h3>
+        <div class="form-group">
+          <label>Image URL</label>
+          <input type="url" name="image" class="form-input" value="<%= listing.image %>" />
+        </div>
+        <div class="form-group">
+          <label>Amenities (comma-separated)</label>
+          <input type="text" name="amenities" class="form-input" value="<%= listing.amenities ? listing.amenities.join(', ') : '' %>" />
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" name="isAvailable" <%= listing.isAvailable ? 'checked' : '' %> />
+            Property is Available for Booking
+          </label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <a href="/listings/<%= listing._id %>" class="btn btn-outline">Cancel</a>
+        <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+</main>
+<%- include('../partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>

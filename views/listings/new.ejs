@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body>
+<%- include('../partials/navbar') %>
+<%- include('../partials/flash') %>
+<main>
+<div class="form-page">
+  <div class="container form-container">
+    <div class="form-header">
+      <h1>🏨 Add New Stay</h1>
+      <p>List your property on STASMS and reach thousands of travellers</p>
+    </div>
+    <form action="/listings" method="POST" class="styled-form">
+      <div class="form-section">
+        <h3 class="form-section-title">Basic Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Property Title *</label>
+            <input type="text" name="title" class="form-input" placeholder="e.g. The Taj Palace Jaipur" required />
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select name="category" class="form-input" required>
+              <option value="">Select Type</option>
+              <% ['Hotel','Resort','Villa','Homestay','Hostel','Heritage'].forEach(cat => { %>
+                <option value="<%= cat %>"><%= cat %></option>
+              <% }) %>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea name="description" class="form-input" rows="4" placeholder="Describe the property..." required></textarea>
+        </div>
+      </div>
+      <div class="form-section">
+        <h3 class="form-section-title">Location</h3>
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label>Full Address / Area *</label>
+            <input type="text" name="location" class="form-input" placeholder="e.g. Civil Lines" required />
+          </div>
+          <div class="form-group">
+            <label>City *</label>
+            <input type="text" name="city" class="form-input" placeholder="e.g. Jaipur" required />
+          </div>
+          <div class="form-group">
+            <label>State *</label>
+            <input type="text" name="state" class="form-input" placeholder="e.g. Rajasthan" required />
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <h3 class="form-section-title">Pricing &amp; Capacity</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price per Night (₹) *</label>
+            <div class="input-prefix">
+              <span class="prefix">₹</span>
+              <input type="number" name="price" class="form-input prefix-input" placeholder="e.g. 5000" min="100" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Max Guests *</label>
+            <input type="number" name="maxGuests" class="form-input" placeholder="e.g. 4" min="1" max="20" required />
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <h3 class="form-section-title">Media &amp; Amenities</h3>
+        <div class="form-group">
+          <label>Image URL</label>
+          <input type="url" name="image" class="form-input" placeholder="https://images.unsplash.com/..." />
+        </div>
+        <div class="form-group">
+          <label>Amenities (comma-separated)</label>
+          <input type="text" name="amenities" class="form-input" placeholder="WiFi, Pool, Spa, AC, Parking" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <a href="/listings" class="btn btn-outline">Cancel</a>
+        <button type="submit" class="btn btn-primary"><i class="fa fa-plus"></i> List Property</button>
+      </div>
+    </form>
+  </div>
+</div>
+</main>
+<%- include('../partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>

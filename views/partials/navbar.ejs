@@ -1,0 +1,54 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="/listings" class="nav-brand">
+      <span class="brand-icon">🏨</span>
+      <span class="brand-text">STASMS</span>
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/listings" class="nav-link"><i class="fa fa-home"></i> Home</a></li>
+      <li><a href="/listings" class="nav-link"><i class="fa fa-building"></i> Stays</a></li>
+
+      <% if (currUser) { %>
+        <li><a href="/bookings/history" class="nav-link"><i class="fa fa-calendar-check"></i> Bookings</a></li>
+
+        <% if (currUser.isAdmin) { %>
+          <li class="dropdown">
+            <a href="#" class="nav-link dropdown-toggle"><i class="fa fa-shield"></i> Admin ▾</a>
+            <ul class="dropdown-menu">
+              <li><a href="/listings/new"><i class="fa fa-plus"></i> Add Stay</a></li>
+              <li><a href="/admin/listings"><i class="fa fa-list"></i> Manage Stays</a></li>
+              <li><a href="/bookings/admin"><i class="fa fa-calendar"></i> All Bookings</a></li>
+              <li><a href="/user/admin/users"><i class="fa fa-users"></i> Users</a></li>
+            </ul>
+          </li>
+        <% } %>
+
+        <li class="dropdown">
+          <a href="#" class="nav-link nav-profile dropdown-toggle">
+            <div class="avatar-circle"><%= currUser.name[0].toUpperCase() %></div>
+            <%= currUser.name.split(' ')[0] %> ▾
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="/user/profile"><i class="fa fa-user"></i> Profile</a></li>
+            <li><a href="/bookings/history"><i class="fa fa-history"></i> My Bookings</a></li>
+            <li class="divider"></li>
+            <li>
+              <form action="/user/logout" method="POST">
+                <button type="submit" class="logout-btn"><i class="fa fa-sign-out-alt"></i> Logout</button>
+              </form>
+            </li>
+          </ul>
+        </li>
+
+      <% } else { %>
+        <li><a href="/user/login" class="nav-link"><i class="fa fa-sign-in-alt"></i> Login</a></li>
+        <li><a href="/user/register" class="btn btn-primary btn-sm">Register Free</a></li>
+      <% } %>
+    </ul>
+  </div>
+</nav>
